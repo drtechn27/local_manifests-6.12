@@ -3,15 +3,15 @@
     <!-- Public HTTPS remote (distinct name to avoid colliding with LineageOS default remote="github") -->
     <remote name="github-x6837" fetch="https://github.com/" />
 
-    <!-- Android 17 (LineageOS 24.0) + Linux 6.12 Track (lineage-24.0) -->
-    <project path="device/infinix/X6837" name="drtechn27/device_infinix_X6837-6.12" remote="github-x6837" revision="lineage-24.0" />
-    <project path="device/infinix/X6837-kernel" name="drtechn27/device_infinix_X6837-kernel-6.12" remote="github-x6837" revision="lineage-24.0" />
-    <project path="hardware/transsion" name="drtechn27/hardware_transsion" remote="github-x6837" revision="lineage-24.0" />
+    <!-- Android 17 (LineageOS 24.0) + Linux 6.12 Track (staging) -->
+    <project path="device/infinix/X6837" name="drtechn27/device_infinix_X6837-6.12" remote="github-x6837" revision="staging" />
+    <project path="device/infinix/X6837-kernel" name="drtechn27/device_infinix_X6837-kernel-6.12" remote="github-x6837" revision="staging" />
+    <project path="hardware/transsion" name="drtechn27/hardware_transsion" remote="github-x6837" revision="staging" />
 
     <!-- Shared Vendor, IMS, Dolby, MTK HALs & Vendor SEPolicy -->
-    <project path="vendor/infinix/X6837" name="drtechn27/vendor_infinix_X6837" remote="github-x6837" revision="lineage-24.0" />
-    <project path="vendor/mediatek/ims" name="drtechn27/android_vendor_mediatek_ims" remote="github-x6837" revision="lineage-24.0" />
-    <project path="vendor/sony/dolby" name="drtechn27/hardware_dolby_lunaris" remote="github-x6837" revision="lineage-24.0" />
+    <project path="vendor/infinix/X6837" name="drtechn27/vendor_infinix_X6837" remote="github-x6837" revision="staging" />
+    <project path="vendor/mediatek/ims" name="drtechn27/android_vendor_mediatek_ims" remote="github-x6837" revision="staging" />
+    <project path="vendor/sony/dolby" name="drtechn27/hardware_dolby_lunaris" remote="github-x6837" revision="staging" />
     <project path="hardware/mediatek" name="halcyonproject/hardware_mediatek" remote="github-x6837" revision="17.0" />
     <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github-x6837" revision="lineage-24.0" />
 </manifest>

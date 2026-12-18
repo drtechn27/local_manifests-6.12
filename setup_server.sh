@@ -3,9 +3,9 @@ set -euo pipefail
 
 # Idempotent LineageOS 24.0 (Android 17) + Linux 6.12 build-server bootstrapper
 # Device: Infinix HOT 40 Pro (X6837 / MT6789)
-# Track:  lineage-24.0 (drtechn27/local_manifests-6.12)
+# Track:  staging (drtechn27/local_manifests-6.12)
 
-MANIFEST_BRANCH="${MANIFEST_BRANCH:-lineage-24.0}"
+MANIFEST_BRANCH="${MANIFEST_BRANCH:-staging}"
 ROM_DIR="${ROM_DIR:-$HOME/lineage-24.0-k612}"
 KERNEL_WS="${KERNEL_WS:-$HOME/x6837-k612}"
 JOBS="${JOBS:-$(nproc)}"
