@@ -33,7 +33,14 @@ repo sync -c --no-clone-bundle --no-tags -j"$JOBS"
 
 echo "==> [3/5] Checking Linux 6.12 kernel artifacts in device/infinix/X6837-kernel..."
 if [[ ! -s device/infinix/X6837-kernel/Image.gz ]]; then
-    echo "    Image.gz not yet populated (skeleton repo). Building Linux 6.12 kernel via x6837_kernel_manifest-6.12..."
+    REL_URL="https://github.com/drtechn27/device_infinix_X6837-kernel-6.12/releases/download/kernel-6.12-${MANIFEST_BRANCH}/x6837-kernel-6.12-${MANIFEST_BRANCH}.tar.zst"
+    if curl -fsIL "$REL_URL" >/dev/null 2>&1; then
+        echo "    Downloading prebuilt Linux 6.12 kernel from GitHub Release ($REL_URL)..."
+        curl -fsSL "$REL_URL" | tar -I zstd -xf - -C device/infinix/X6837-kernel
+    fi
+fi
+if [[ ! -s device/infinix/X6837-kernel/Image.gz ]]; then
+    echo "    Prebuilt Release unavailable. Building Linux 6.12 kernel via x6837_kernel_manifest-6.12..."
     mkdir -p "$KERNEL_WS"
     pushd "$KERNEL_WS" >/dev/null
     if [[ ! -d .repo ]]; then
