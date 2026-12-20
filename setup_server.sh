@@ -64,7 +64,12 @@ export USE_CCACHE=1
 export CCACHE_EXEC="$(command -v ccache || true)"
 if [[ -n "$CCACHE_EXEC" ]]; then
     export CCACHE_DIR="${CCACHE_DIR:-$HOME/.ccache}"
-    "$CCACHE_EXEC" -M 50G >/dev/null || true
+    CURRENT_MAX="$("$CCACHE_EXEC" -p 2>/dev/null | awk '/max_size/ {print $NF; exit}' || true)"
+    if [[ -z "$CURRENT_MAX" || "$CURRENT_MAX" == "0" || "$CURRENT_MAX" == "5.0G" ]]; then
+        "$CCACHE_EXEC" -M 50G >/dev/null || true
+    else
+        echo "    Preserving existing ccache max_size ($CURRENT_MAX)."
+    fi
 else
     echo "    WARN: ccache not installed; continuing without ccache."
 fi

@@ -29,6 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/drtechn27/local_manifests-6.12/stag
 ```
 
 ## Dokumentasi
+- [docs/BUILD_RULES.md](docs/BUILD_RULES.md) — Aturan build praktis, checklist pre-build, dan tabel error/solusi (`staging`)
 - [docs/AUDIT_6_12_GAP_ANALYSIS.md](docs/AUDIT_6_12_GAP_ANALYSIS.md) — Temuan audit detail, driver yang sudah di-wire vs WIP, dan bug 6.12 yang diperbaiki
 - [docs/KERNEL_BUILD_GUIDE.md](docs/KERNEL_BUILD_GUIDE.md) — Panduan build kernel 6.12 & toolchain (`r536225` / `rustc 1.82.0.p2`)
 - [docs/WORKFLOW_STAGING_RELEASE.md](docs/WORKFLOW_STAGING_RELEASE.md) — Alur kerja branch `staging` vs `lineage-24.0`
